@@ -59,18 +59,18 @@ def test_modelo_escolhido_tem_a_maior_pr_auc(metadados):
 
 
 @pytest.mark.parametrize(
-    "descricao, valor, esperado",
+    "valor, esperado",
     [
-        ("hexágonos analisados", lambda m, h: m["n_hexagonos"], 462),
-        ("acidentes na base", lambda m, h: m["n_acidentes"], 350745),
-        ("hotspots previstos para jan/2026", lambda m, h: int(h["previsao_hotspot"].sum()), 88),
-        ("PR-AUC da Regressão Logística", lambda m, h: _metrica(m, "PR-AUC"), 0.9106),
-        ("recall da Regressão Logística", lambda m, h: _metrica(m, "Recall"), 0.9655),
+        pytest.param(lambda m, h: m["n_hexagonos"], 462, id="hexagonos_analisados"),
+        pytest.param(lambda m, h: m["n_acidentes"], 350745, id="acidentes_na_base"),
+        pytest.param(lambda m, h: int(h["previsao_hotspot"].sum()), 88, id="hotspots_previstos_jan2026"),
+        pytest.param(lambda m, h: _metrica(m, "PR-AUC"), 0.9106, id="pr_auc_regressao_logistica"),
+        pytest.param(lambda m, h: _metrica(m, "Recall"), 0.9655, id="recall_regressao_logistica"),
     ],
 )
-def test_numeros_citados_no_artigo(metadados, hexagonos, descricao, valor, esperado):
+def test_numeros_citados_no_artigo(metadados, hexagonos, valor, esperado):
     """Garante que os números publicados no artigo continuam iguais aos dos artefatos do app."""
-    assert valor(metadados, hexagonos) == pytest.approx(esperado), descricao
+    assert valor(metadados, hexagonos) == pytest.approx(esperado)
 
 
 def _metrica(metadados, nome):
