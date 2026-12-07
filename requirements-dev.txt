@@ -1,0 +1,3 @@
+# Dependências para rodar os testes automatizados (pytest).
+-r requirements.txt
+pytest

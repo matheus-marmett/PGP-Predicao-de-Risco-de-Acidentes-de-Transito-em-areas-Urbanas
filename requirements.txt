@@ -1,7 +1,9 @@
+# Dependências da aplicação Streamlit (codigo_fonte/visualizacao/app.py).
+# O modelo foi salvo no Google Colab com scikit-learn 1.6.1 e numpy 2.x;
+# por isso estas duas bibliotecas têm versão mínima.
 streamlit
-joblib
-scikit-learn
-lightgbm
-pandas
-numpy
 pydeck
+pandas
+numpy>=2.0
+scikit-learn>=1.6.1
+joblib
